@@ -1,501 +1,515 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Workshop 01</title>
-    <link rel="stylesheet" href="style.css">
-    <!doctype html>
-    <html
-    <!DOCTYPE html>
-<html lang="en">
+<html lang="fi">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bootstrap Page</title>
+  <title>Etusivu | Jeren IT-firma</title>
+  <meta name="description" content="Jeren IT-firma tekee yrityksille verkkosivuja, IT-ylläpitoa ja tietoturvakartoituksia Helsingissä.">
+  <meta name="theme-color" content="#0f172a">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%BB%3C/text%3E%3C/svg%3E">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
 
-  <!-- Bootstrap CSS -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    .hero-gradient {
+      background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 100%);
+    }
+
+    .hover-lift {
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .hover-lift:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 0.75rem 1.5rem rgba(15, 23, 42, 0.1) !important;
+    }
+
+    .page-view:not([hidden]) {
+      animation: fadeIn 0.25s ease-out;
+    }
+
+    .page-view h1:focus {
+      outline: none;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -999px;
+      top: 0;
+      z-index: 2000;
+    }
+
+    .skip-link:focus {
+      left: 0.5rem;
+      top: 0.5rem;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .hover-lift,
+      .page-view:not([hidden]) {
+        transition: none;
+        animation: none;
+      }
+    }
+  </style>
 </head>
-<body>
+<body class="bg-light d-flex flex-column min-vh-100">
 
-  <!-- Sisältösi tähän -->
+  <a class="skip-link btn btn-warning fw-semibold" href="#main">Siirry sisältöön</a>
 
-  <!-- Bootstrap JavaScript (place before closing </body> tag) -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow-sm" aria-label="Päävalikko">
+    <div class="container">
+      <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="#etusivu">
+        <span class="badge text-bg-primary">IT</span>
+        <span>Jeren IT-firma</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Avaa tai sulje valikko">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="#etusivu">Etusivu</a></li>
+          <li class="nav-item"><a class="nav-link" href="#palvelut">Palvelut</a></li>
+          <li class="nav-item"><a class="nav-link" href="#yritys">Yritys</a></li>
+          <li class="nav-item"><a class="nav-link" href="#yhteystiedot">Yhteystiedot</a></li>
+        </ul>
+        <a class="btn btn-primary btn-sm px-3 fw-semibold" href="#yhteystiedot">Pyydä tarjous</a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main" class="flex-grow-1">
+
+    <!-- ETUSIVU -->
+    <section id="page-etusivu" class="page-view" data-title="Etusivu" aria-labelledby="h-etusivu">
+      <div class="hero-gradient text-white py-5">
+        <div class="container py-md-3">
+          <div class="row align-items-center g-4">
+            <div class="col-lg-8">
+              <span class="badge text-bg-light text-primary mb-3 px-3 py-2">Verkkokehitys • Pilvi • Tietoturva</span>
+              <h1 id="h-etusivu" class="display-5 fw-bold mb-3" tabindex="-1">Jeren IT-firma</h1>
+              <p class="lead mb-4 text-white-75">
+                Toimivia verkkosivustoja, luotettavaa ylläpitoa ja selkeitä IT-ratkaisuja yrityksille ilman turhaa säätöä.
+              </p>
+              <div class="d-flex flex-wrap gap-2">
+                <a class="btn btn-light btn-lg fw-semibold" href="#palvelut">Tutustu palveluihin</a>
+                <a class="btn btn-outline-light btn-lg" href="#yritys">Tietoa yrityksestä</a>
+                <a class="btn btn-success btn-lg" href="#yhteystiedot">Ota yhteyttä</a>
+              </div>
+            </div>
+            <div class="col-lg-4">
+              <div class="card text-dark shadow border-0">
+                <div class="card-body p-4">
+                  <span class="badge text-bg-primary mb-2">Maksuton kartoitus</span>
+                  <h2 class="h5 card-title fw-bold">Nopea aloitus</h2>
+                  <p class="card-text text-secondary">
+                    Kartoitetaan yrityksesi tarpeet ja laitetaan verkkonäkyvyys sekä järjestelmät kuntoon selkeällä aikataululla.
+                  </p>
+                  <a class="btn btn-primary w-100" href="#yhteystiedot">Varaa 30 min kartoitus</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container mt-4">
+        <div class="alert alert-warning d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-0 shadow-sm" role="note">
+          <div><strong>Ajankohtaista:</strong> Uusille yritysasiakkaille maksuton 30 minuutin tekninen alkukartoitus!</div>
+          <a class="btn btn-dark btn-sm flex-shrink-0" href="#yhteystiedot">Kysy lisää</a>
+        </div>
+      </div>
+
+      <div class="container my-5">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-3">
+          <div>
+            <h2 class="h4 fw-bold mb-1">Ydinpalvelut</h2>
+            <p class="text-secondary mb-0">Kaikki olennainen yhdestä paikasta pk-yrityksen tarpeisiin.</p>
+          </div>
+        </div>
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="p-4 bg-white border rounded shadow-sm h-100 d-flex flex-column hover-lift">
+              <h3 class="h5 fw-bold">Verkkosivut</h3>
+              <p class="text-secondary">Modernit ja responsiiviset sivustot, jotka toimivat yhtä hyvin puhelimella ja tietokoneella.</p>
+              <div class="mt-auto">
+                <a class="btn btn-outline-primary btn-sm" href="#palvelut" aria-label="Lue lisää: Verkkosivut">Lue lisää</a>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="p-4 bg-white border rounded shadow-sm h-100 d-flex flex-column hover-lift">
+              <h3 class="h5 fw-bold">Pilvi ja ylläpito</h3>
+              <p class="text-secondary">Päivitykset, varmuuskopiot ja jatkuva valvonta hoidettuna puolestasi ilman käyttökatkoja.</p>
+              <div class="mt-auto">
+                <a class="btn btn-outline-secondary btn-sm" href="#palvelut" aria-label="Lue lisää: Pilvi ja ylläpito">Lue lisää</a>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="p-4 bg-white border rounded shadow-sm h-100 d-flex flex-column hover-lift">
+              <h3 class="h5 fw-bold">Tietoturva</h3>
+              <p class="text-secondary">Käytännön suojausratkaisut, salasana- ja pääsynhallinta sekä selkeät riskikartoitukset.</p>
+              <div class="mt-auto">
+                <a class="btn btn-outline-success btn-sm" href="#palvelut" aria-label="Lue lisää: Tietoturva">Lue lisää</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PALVELUT -->
+    <section id="page-palvelut" class="page-view" data-title="Palvelut" aria-labelledby="h-palvelut" hidden>
+      <div class="bg-dark text-white py-4">
+        <div class="container">
+          <h1 id="h-palvelut" class="h2 fw-bold mb-1" tabindex="-1">Palvelut</h1>
+          <p class="text-light mb-0">Selkeät paketit yrityksen tarpeiden mukaan.</p>
+        </div>
+      </div>
+
+      <div class="container my-4">
+        <div class="alert alert-warning" role="note">Kaikki palvelupaketit räätälöidään yrityksesi koon ja tavoitteiden mukaan.</div>
+
+        <div class="row g-4 mb-5">
+          <div class="col-md-4">
+            <div class="card h-100 shadow-sm hover-lift">
+              <div class="card-body d-flex flex-column p-4">
+                <span class="badge text-bg-primary align-self-start mb-2">Starter</span>
+                <h2 class="h5 card-title fw-bold">Yrityksen verkkosivut</h2>
+                <p class="card-text text-secondary">Responsiivinen verkkosivusto, hakukoneperusteet ja julkaisu avaimet käteen -periaatteella.</p>
+                <ul class="small text-secondary ps-3 mb-4">
+                  <li>Mobiilioptimoitu rakenne</li>
+                  <li>Nopea latausaika</li>
+                  <li>Selkeä ylläpidettävyys</li>
+                </ul>
+                <div class="mt-auto">
+                  <a class="btn btn-primary w-100" href="#yhteystiedot">Pyydä tarjous</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="card h-100 shadow-sm border-primary hover-lift">
+              <div class="card-body d-flex flex-column p-4">
+                <span class="badge text-bg-secondary align-self-start mb-2">Business • Suosituin</span>
+                <h2 class="h5 card-title fw-bold">Jatkuva IT-ylläpito</h2>
+                <p class="card-text text-secondary">Säännölliset päivitykset, suorituskyvyn seuranta, varmuuskopiot ja nopea tekninen tuki.</p>
+                <ul class="small text-secondary ps-3 mb-4">
+                  <li>Automaattiset varmuuskopiot</li>
+                  <li>24/7 saatavuusvalvonta</li>
+                  <li>Suora yhteys asiantuntijaan</li>
+                </ul>
+                <div class="mt-auto">
+                  <a class="btn btn-secondary w-100" href="#yhteystiedot">Kysy ylläpidosta</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="card h-100 shadow-sm hover-lift">
+              <div class="card-body d-flex flex-column p-4">
+                <span class="badge text-bg-success align-self-start mb-2">Security</span>
+                <h2 class="h5 card-title fw-bold">Tietoturvakartoitus</h2>
+                <p class="card-text text-secondary">Käymme läpi tunnukset, laitteet ja verkkopalvelut sekä korjaamme kriittiset puutteet.</p>
+                <ul class="small text-secondary ps-3 mb-4">
+                  <li>Monivaiheinen tunnistautuminen</li>
+                  <li>Pääsynhallinnan tarkistus</li>
+                  <li>Kirjallinen toimenpidelista</li>
+                </ul>
+                <div class="mt-auto">
+                  <a class="btn btn-success w-100" href="#yhteystiedot">Varaa kartoitus</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card shadow-sm mb-4">
+          <div class="card-body p-4">
+            <h2 class="h5 fw-bold mb-3">Palvelutasojen vertailu</h2>
+            <div class="table-responsive">
+              <table class="table table-striped align-middle mb-0">
+                <thead>
+                  <tr>
+                    <th scope="col">Ominaisuus</th>
+                    <th scope="col">Starter</th>
+                    <th scope="col">Business</th>
+                    <th scope="col">Security</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Päivitykset ja varmuuskopiot</td>
+                    <td>Kuukausittain</td>
+                    <td>Viikoittain</td>
+                    <td>Kartoituksen mukaan</td>
+                  </tr>
+                  <tr>
+                    <td>Tukipyyntöjen vasteaika</td>
+                    <td>24 h</td>
+                    <td>4 h</td>
+                    <td>8 h</td>
+                  </tr>
+                  <tr>
+                    <td>Tietoturvatarkistus</td>
+                    <td>Perustaso</td>
+                    <td>Puolivuosittain</td>
+                    <td>Kattava auditointi</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <a class="btn btn-outline-dark" href="#etusivu">Takaisin etusivulle</a>
+      </div>
+    </section>
+
+    <!-- YRITYS -->
+    <section id="page-yritys" class="page-view" data-title="Yritys" aria-labelledby="h-yritys" hidden>
+      <div class="bg-dark text-white py-4">
+        <div class="container">
+          <h1 id="h-yritys" class="h2 fw-bold mb-1" tabindex="-1">Tietoa Jeren IT-firmasta</h1>
+          <p class="text-light mb-0">Suoraviivaista IT-osaamista pääkaupunkiseudulta.</p>
+        </div>
+      </div>
+
+      <div class="container my-4">
+        <div class="row g-3 mb-4">
+          <div class="col-md-4">
+            <div class="p-4 bg-white border rounded shadow-sm text-center hover-lift">
+              <div class="display-6 fw-bold text-primary">100 %</div>
+              <div class="fw-semibold">Asiakaslähtöisyys</div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="p-4 bg-white border rounded shadow-sm text-center hover-lift">
+              <div class="display-6 fw-bold text-success">24 h</div>
+              <div class="fw-semibold">Vasteaika kyselyihin</div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="p-4 bg-white border rounded shadow-sm text-center hover-lift">
+              <div class="display-6 fw-bold text-dark">Helsinki</div>
+              <div class="fw-semibold">Kotipaikka ja lähituki</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-4 mb-4">
+          <div class="col-lg-8">
+            <div class="card shadow-sm h-100">
+              <div class="card-body p-4">
+                <h2 class="h5 card-title fw-bold">Toimintatapamme</h2>
+                <p class="card-text text-secondary">
+                  Jeren IT-firma syntyi ajatuksesta tarjota selkeitä ja kestäviä digitaalisia ratkaisuja ilman monimutkaista jargonia. Pidämme aikatauluista kiinni ja rakennamme sivustot sekä järjestelmät niin, että niitä on helppo ylläpitää myös jatkossa.
+                </p>
+                <p class="card-text text-secondary mb-4">
+                  Palvelemme erityisesti pieniä ja keskisuuria yrityksiä Helsingissä ja koko pääkaupunkiseudulla — sekä etänä ympäri Suomen.
+                </p>
+                <div class="d-flex flex-wrap gap-2">
+                  <a class="btn btn-primary" href="#palvelut">Katso palvelut</a>
+                  <a class="btn btn-success" href="#yhteystiedot">Ota yhteyttä</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="card shadow-sm h-100">
+              <div class="card-body p-4">
+                <h2 class="h5 card-title fw-bold mb-3">Arvomme</h2>
+                <ul class="list-group list-group-flush">
+                  <li class="list-group-item px-0"><strong>Selkeys:</strong> Ymmärrettävä kieli ja läpinäkyvät hinnat.</li>
+                  <li class="list-group-item px-0"><strong>Toimintavarmuus:</strong> Ratkaisut testataan huolella ennen julkaisua.</li>
+                  <li class="list-group-item px-0"><strong>Nopeus:</strong> Suora yhteys tekijään ilman välikäsiä.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- YHTEYSTIEDOT -->
+    <section id="page-yhteystiedot" class="page-view" data-title="Yhteystiedot" aria-labelledby="h-yhteystiedot" hidden>
+      <div class="bg-dark text-white py-4">
+        <div class="container">
+          <h1 id="h-yhteystiedot" class="h2 fw-bold mb-1" tabindex="-1">Yhteystiedot</h1>
+          <p class="text-light mb-0">Laita viestiä tai kysy tarjous projektillesi.</p>
+        </div>
+      </div>
+
+      <div class="container my-4">
+        <div class="row g-4">
+          <div class="col-lg-7">
+            <div class="p-4 bg-white border rounded shadow-sm">
+              <h2 class="h5 fw-bold mb-3">Lähetä viesti</h2>
+              <div id="form-feedback" class="alert alert-success" role="status" hidden>
+                <strong>Kiitos viestistäsi!</strong> Jeren IT-firma on sinuun yhteydessä arkisin 24 tunnin sisällä.
+              </div>
+              <form id="contact-form" novalidate>
+                <div class="mb-3">
+                  <label for="nimi" class="form-label">Nimi</label>
+                  <input type="text" class="form-control" id="nimi" name="nimi" autocomplete="name" required>
+                  <div class="invalid-feedback">Kirjoita nimesi.</div>
+                </div>
+                <div class="mb-3">
+                  <label for="email" class="form-label">Sähköposti</label>
+                  <input type="email" class="form-control" id="email" name="email" autocomplete="email" placeholder="nimi@yritys.fi" required>
+                  <div class="invalid-feedback">Kirjoita toimiva sähköpostiosoite.</div>
+                </div>
+                <div class="mb-3">
+                  <label for="aihe" class="form-label">Aihe</label>
+                  <select class="form-select" id="aihe" name="aihe">
+                    <option value="verkkosivut">Verkkosivut ja kehitys</option>
+                    <option value="yllapito">Jatkuva IT-ylläpito</option>
+                    <option value="tietoturva">Tietoturvakartoitus</option>
+                    <option value="muu">Muu kysymys</option>
+                  </select>
+                </div>
+                <div class="mb-3">
+                  <label for="viesti" class="form-label">Viesti</label>
+                  <textarea class="form-control" id="viesti" name="viesti" rows="4" minlength="10" placeholder="Kerro lyhyesti mitä tarvitset..." required></textarea>
+                  <div class="invalid-feedback">Kirjoita viesti (vähintään 10 merkkiä).</div>
+                </div>
+                <div class="d-flex gap-2">
+                  <button type="submit" class="btn btn-primary">Lähetä viesti</button>
+                  <button type="reset" class="btn btn-secondary">Tyhjennä</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <div class="col-lg-5">
+            <div class="card shadow-sm mb-3">
+              <div class="card-body p-4">
+                <h2 class="h5 card-title fw-bold">Jeren IT-firma</h2>
+                <p class="mb-2"><strong>Sijainti:</strong> Helsinki</p>
+                <p class="mb-2"><strong>Sähköposti:</strong> <a href="mailto:info@jerenitfirma.example">info@jerenitfirma.example</a></p>
+                <p class="mb-3"><strong>Puhelin:</strong> <a href="tel:+358401234567">040 123 4567</a></p>
+                <a class="btn btn-outline-primary btn-sm" href="#etusivu">Palaa etusivulle</a>
+              </div>
+            </div>
+
+            <div class="card shadow-sm">
+              <div class="card-body p-4">
+                <h3 class="h6 fw-bold mb-2">Asiakaspalvelu</h3>
+                <p class="text-secondary small mb-0">Arkisin klo 8.00–17.00. Sopimusasiakkaiden kriittinen tuki 24/7.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-dark text-light py-4 mt-auto">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+      <span>&copy; <span id="year">2026</span> Jeren IT-firma • Helsinki</span>
+      <nav class="d-flex flex-wrap gap-3" aria-label="Alatunnisteen valikko">
+        <a href="#etusivu" class="link-light text-decoration-none">Etusivu</a>
+        <a href="#palvelut" class="link-light text-decoration-none">Palvelut</a>
+        <a href="#yritys" class="link-light text-decoration-none">Yritys</a>
+        <a href="#yhteystiedot" class="link-light text-decoration-none">Yhteystiedot</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    (() => {
+      const DEFAULT_PAGE = 'etusivu';
+      const SITE = 'Jeren IT-firma';
+      const views = [...document.querySelectorAll('.page-view')];
+      const pages = views.map(v => v.id.replace('page-', ''));
+      const navLinks = document.querySelectorAll('.navbar-nav .nav-link');
+      const navbarCollapse = document.getElementById('navbarSupportedContent');
+      let firstRender = true;
+
+      function render() {
+        const hash = location.hash.slice(1);
+        const page = pages.includes(hash) ? hash : DEFAULT_PAGE;
+
+        views.forEach(v => {
+          v.hidden = v.id !== 'page-' + page;
+        });
+
+        navLinks.forEach(link => {
+          const active = link.getAttribute('href') === '#' + page;
+          link.classList.toggle('active', active);
+          if (active) {
+            link.setAttribute('aria-current', 'page');
+          } else {
+            link.removeAttribute('aria-current');
+          }
+        });
+
+        const view = document.getElementById('page-' + page);
+        document.title = `${view.dataset.title} | ${SITE}`;
+
+        if (navbarCollapse.classList.contains('show')) {
+          bootstrap.Collapse.getOrCreateInstance(navbarCollapse).hide();
+        }
+
+        window.scrollTo(0, 0);
+        if (!firstRender) {
+          view.querySelector('h1').focus({ preventScroll: true });
+        }
+        firstRender = false;
+      }
+
+      window.addEventListener('hashchange', render);
+      render();
+
+      const form = document.getElementById('contact-form');
+      const feedback = document.getElementById('form-feedback');
+
+      form.addEventListener('submit', event => {
+        event.preventDefault();
+        feedback.hidden = true;
+        form.classList.add('was-validated');
+
+        if (!form.checkValidity()) {
+          form.querySelector(':invalid').focus();
+          return;
+        }
+
+        feedback.hidden = false;
+        form.reset();
+        form.classList.remove('was-validated');
+        feedback.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+
+      form.addEventListener('reset', () => {
+        form.classList.remove('was-validated');
+        feedback.hidden = true;
+      });
+
+      document.getElementById('year').textContent = new Date().getFullYear();
+    })();
+  </script>
 </body>
 </html>
-<head>
-<title>my first HTML Page</title>
-</head>
-<style>
-    h1 {
-        color: blue;
-    }
-</style>
-<body>
-</body>
-<head>
-    <h1>welcome to my Page</h1>
-    <p style="color: blue;">Moikka, Nimeni on Jere Raunio ja harrastuksiini kuuluu pyöräily ja salilla käynti.</p>
-<img src="path/to/image.jpg" alt="description of image">
-<h2 style="color: red;">harrastukseni</h2>
-<ol>
-    <li style="color: red;">pyöräily</li>
-    <li style="color: orange;">salilla käynti</li>
-</ol>
-<h2 style="color: blue;">tavoitteeni</h2>
-<ol>
-    <li style="color: blue;">kehittyä</li>
-    <li style="color: blue;">oppia uusia taitoja</li>
-    
-</ol><ul>
-    <a href="https://www.laurea.fi">laurea</a>
-    <table>
-<tr>
-<th style="color: blue;">web development kurssi 1</th>
-</tr>
-<tr>
-<td style="color: blue;">kurssilla on käyty html:n käyttöä, joka on ollut mielenkiintoista</td>
-</tr>
-<tr>
-<th style="color: blue;">html käyttäminen</th>
-</tr>
-<tr>
-<td style="color: blue;">html on ollut mielenkiintoista ja olen oppinut paljon uutta</td>
-</tr>
-</table>
-<form>
-    <label for="name">Name:</label>
-    <input type="text" id="name" name="name"><br><br>
-    <label for="email">Email:</label>
-    <input type="email" id="email" name="email"><br><br>
-    <input type="submit" value="Submit">
-</form>
-<linkrel=:"stylesheet" href="style.css">
-<body style="background-color: rgb(149, 141, 147);">
-<h1 style="font-size: 2em;
-table {
-  border-collapse: collapse;
-  width: 100%;
-}
-th, td {
-  border: 1px solid black;
-  padding: 8px;
-  text-align: left;
-}
-th {
-  background-color: #f2f2f2;
-}
-form {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
-label {
-    font-weight: bold;
-}
-input[type="text"], input[type="email"] {
-    padding: 8px;
-    border: 1px solid #ddd;
-    border-radius: 4px;
-}
-input[type="submit"] {
-    background-color: #4CAF50;
-    color: white;
-    padding: 10px 20px;
-    border: none;
-    border-radius: 4px;
-    cursor: pointer;
-}
-input[type="submit"]:hover {
-    background-color: #45a049;
-}
-<head></head>
- <title>liukuva nappi</title>
-  <style>
-    .transition-button {
-      background-color: lightblue;
-      padding: 10px 20px;
-      border: none;
-      cursor: pointer;
-      transition: background-color 0.3s ease;
-    }
-
-    .transition-button:hover {
-      background-color: lightcoral;
-    }
-  </style>
-</head>
-<body>
-
-  <button class="transition-button">Hover me</button>
-
-
-<head></head>
-<title>animation box</title>
-<style>
-.animation-box {
-  width: 50px;
-  height: 50px;
-  background-color: lightgreen;
-  position: relative;
-  animation: moveBox 2s infinite alternate;
-}
-@keyframes moveBox {
-  from {
-    left: 0;
-  }
-  to {
-    left: 100px;
-  }
-}
-</style>
-</head>
-<body>
-  <div class="animation-box"></div>
-<title>Listan tyylittely</title>
-  <style>
-    .pseudo-list li:nth-child(odd) {
-      background-color: rgb(72, 186, 66);
-    }
-    
-    .pseudo-list li:nth-child(even) {
-      background-color: rgb(212, 38, 38);
-    }
-  </style>
-</head>
-<body>
-
-  <ul class="pseudo-list">
-    <li>Item 1</li>
-    <li>Item 2</li>
-    <li>Item 3</li>
-    <li>Item 4</li>
-  </ul>
-  <title>Kuvasuodatin</title>
-  <style>
-    /* CSS-tyylit harmaasuodattimelle */
-    .filter-image {
-      width: 300px; /* Säädetään kuva sopivan kokoiseksi */
-      height: auto;
-      filter: grayscale(100%); /* Aluksi täysin harmaa */
-      transition: filter 0.3s ease; /* Pehmeä siirtymä */
-    }
-    
-    .filter-image:hover {
-      filter: grayscale(0%); /* Hiiri päällä: värit takaisin */
-    }
-  </style>
-</head>
-<body>
-
-  <h1>Harmaasuodatin-testi</h1>
-  <img src="8605920F-96B5-4E19-8061-FE36018A6BB9_1_105_c.jpeg" alt="Hissikuva" class="filter-image">
-  <title>Lainausmerkit pseudo-elementillä</title>
-  <style>
-    .quote {
-      position: relative;
-      padding-left: 20px;
-      font-style: italic;
-    }
-    
-    .quote::before {
-      content: '“';
-      font-size: 40px;
-      position: absolute;
-      left: 0;
-      top: 0;
-      color: lightgray;
-    }
-  </style>
-</head>
-<body>
-<style>
-  .grid-container {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    grid-template-rows: repeat(2, 150px);
-    gap: 15px;
-    padding: 20px;
-  }
-
-  .grid-item {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background-color: #2563eb;
-    color: #ffffff;
-    font-size: 1.5rem;
-    font-family: sans-serif;
-    border-radius: 6px;
-  }
-</style>
-
-<header>
-  <h1>My Website</h1>
-  <nav>
-    <ul>
-      <li><a href="#about">About</a></li>
-      <li><a href="#services">Services</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-  </nav>
-</header>
-
-<main>
-  <section id="about">
-    <h2>About Me</h2>
-    <p>This is a paragraph about me.</p>
-  </section>
-
-  <section id="services">
-    <h2>Services</h2>
-    <div class="grid-container">
-      <div class="grid-item">1</div>
-      <div class="grid-item">2</div>
-      <div class="grid-item">3</div>
-      <div class="grid-item">4</div>
-      <div class="grid-item">5</div>
-      <div class="grid-item">6</div>
-    </div>
-  </section>
-
-  <section id="contact">
-    <h2>Contact</h2>
-    <p>Contact information.</p>
-  </section>
-</main>
-
-<footer>
-  <p>Copyright 2025</p>
-</footer>
-<style>
-  .flex-container {
-    display: flex;
-    gap: 15px;
-    padding: 20px;
-  }
-
-  .box {
-    flex: 1;
-    height: 120px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background-color: #2563eb;
-    color: #ffffff;
-    font-size: 1.25rem;
-    font-family: sans-serif;
-    border-radius: 6px;
-  }
-</style>
-
-<div class="flex-container">
-  <div class="box">Box 1</div>
-  <div class="box">Box 2</div>
-  <div class="box">Box 3</div>
-</div>
-<style>
-  .responsive-box {
-    padding: 40px 20px;
-    margin: 20px;
-    background-color: #2563eb;
-    color: #ffffff;
-    font-family: sans-serif;
-    font-size: 1.25rem;
-    text-align: center;
-    border-radius: 6px;
-    transition: background-color 0.3s ease;
-  }
-
-  @media (max-width: 900px) {
-    .responsive-box {
-      background-color: #16a34a;
-    }
-  }
-
-  @media (max-width: 600px) {
-    .responsive-box {
-      background-color: #dc2626;
-    }
-  }
-</style>
-
-<div class="responsive-box">Resize the window to see the effect</div>
-<style>
-  .responsive-container {
-    display: flex;
-    gap: 20px;
-    padding: 20px;
-  }
-
-  .column {
-    flex: 1;
-    padding: 40px 20px;
-    background-color: #2563eb;
-    color: #ffffff;
-    font-family: sans-serif;
-    font-size: 1.25rem;
-    text-align: center;
-    border-radius: 6px;
-  }
-
-  @media (max-width: 768px) {
-    .responsive-container {
-      flex-direction: column;
-    }
-  }
-</style>
-
-<div class="responsive-container">
-  <div class="column">Column 1</div>
-  <div class="column">Column 2</div>
-</div>
-<style>
-  .responsive-image {
-    max-width: 100%;
-    height: auto;
-    display: block;
-  }
-</style>
-<style>
-  .responsive-image {
-    max-width: 100%;
-    height: auto;
-    display: block;
-  }
-</style>
-<img src="8605920F-96B5-4E19-8061-FE36018A6BB9_1_105_c.jpeg" alt="Responsive Image" class="responsive-image">
-<style>
-  .media-query-box {
-    padding: 40px 20px;
-    margin: 20px;
-    background-color: #2563eb;
-    color: #ffffff;
-    font-family: sans-serif;
-    font-size: 1.25rem;
-    text-align: center;
-    border-radius: 6px;
-    transition: background-color 0.3s ease;
-  }
-  @media (max-width: 900px) {
-    .media-query-box {
-      background-color: #16a34a;
-    }
-  }
-  @media (max-width: 600px) {
-    .media-query-box {
-      background-color: #dc2626;
-    }
-  }
-</style>
-<div class="media-query-box">Resize the window to see the effect</div>
-<style>
-  .responsive-nav {
-    background-color: #1e293b;
-    padding: 15px 20px;
-    font-family: sans-serif;
-  }
-  .menu-toggle {
-    display: none;
-    background: none;
-    border: 1px solid #ffffff;
-    color: #ffffff;
-    font-size: 1.1rem;
-    padding: 8px 12px;
-    border-radius: 4px;
-    cursor: pointer;
-  }
-  .nav-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    gap: 20px;
-  }
-  .nav-list a {
-    color: #ffffff;
-    text-decoration: none;
-    font-size: 1rem;
-  }
-  .nav-list a:hover {
-    text-decoration: underline;
-  }
-  @media (max-width: 768px) {
-    .menu-toggle {
-      display: block;
-    }
-    .nav-list {
-      display: none;
-      flex-direction: column;
-      gap: 12px;
-      margin-top: 15px;
-    }
-    .nav-list.active {
-      display: flex;
-    }
-  }
-</style>
-<nav class="responsive-nav">
-  <button class="menu-toggle">☰ Menu</button>
-  <ul class="nav-list">
-    <li><a href="#">Home</a></li>
-    <li><a href="#">About</a></li>
-    <li><a href="#">Contact</a></li>
-  </ul>
-</nav>
-<script>
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-<nav class="navbar navbar-expand-lg bg-body-tertiary">
-  <div class="container-fluid">
-    <a class="navbar-brand" href="#">Navbar</a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-      <span class="navbar-toggler-icon"></span>
-    </button>
-    <div class="collapse navbar-collapse" id="navbarSupportedContent">
-      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-        <li class="nav-item">
-          <a class="nav-link active" aria-current="page" href="#">Home</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="#">Link</a>
-        </li>
-        <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-            Dropdown
-          </a>
-          <ul class="dropdown-menu">
-            <li><a class="dropdown-item" href="#">Action</a></li>
-            <li><a class="dropdown-item" href="#">Another action</a></li>
-            <li><hr class="dropdown-divider"></li>
-            <li><a class="dropdown-item" href="#">Something else here</a></li>
-          </ul>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link disabled" aria-disabled="true">Disabled</a>
-        </li>
-      </ul>
-      <form class="d-flex" role="search">
-        <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search"/>
-        <button class="btn btn-outline-success" type="submit">Search</button>
-      </form>
-    </div>
-  </div>
-</nav>
-<div class="container mt-4">
-  <div class="card" style="width: 18rem;">
-    <img src="path/to/image.jpg" class="card-img-top" alt="Card Image">
-    <div class="card-body">
-      <h5 class="card-title">Card Title</h5>
-      <p class="card-text">This is a simple card example using Bootstrap.</p>
-      <a href="#" class="btn btn-primary">Learn More</a>
-    </div>
-  </div>
-</div>
-<div class="container mt-4">
-  <div class="alert alert-warning" role="alert">
-    This is a warning alert—check it out!
-  </div>
-</div>
